@@ -1,9 +1,14 @@
 import json
+import os
 import sqlite3
 from pathlib import Path
 from typing import List, Optional
 
-DB_PATH = Path(__file__).resolve().parent / "labellie.db"
+DB_PATH = (
+    Path("/tmp/labellie.db")
+    if os.getenv("VERCEL")
+    else Path(__file__).resolve().parent / "labellie.db"
+)
 
 
 def get_connection() -> sqlite3.Connection:
